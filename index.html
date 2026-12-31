@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkApp</title>
+<link rel="icon" type="image/png" href="assets/logo-gram.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <img class="auth-logo" src="assets/logo-full.png" alt="ALUN2">
+    </div>
+    <div class="auth-copy">
+      <h1 id="authTitle">Masuk ke MarkApp</h1>
+      <p id="authSub">Ruang kerja konten ALUN2: ide, produksi, review, publikasi, dan performa dalam satu tempat.</p>
+    </div>
+    <form id="loginForm" class="auth-form hidden">
+      <label>Email
+        <input type="email" name="email" autocomplete="username" required placeholder="nama@alun2.com">
+      </label>
+      <label>Password
+        <span class="pw-wrap">
+          <input type="password" name="password" id="loginPassword" autocomplete="current-password" required placeholder="Password kamu">
+          <button type="button" class="pw-toggle" data-pw-target="loginPassword" aria-label="Tampilkan password">Lihat</button>
+        </span>
+      </label>
+      <div id="loginError" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+    <form id="setupForm" class="auth-form hidden">
+      <div class="setup-note">Belum ada pengguna. Buat akun super admin pertama untuk ruang kerja ini (halo.alun2.com).</div>
+      <label>Nama
+        <input type="text" name="name" required placeholder="Nama lengkap">
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="admin@halo.alun2.com">
+      </label>
+      <label>Password
+        <span class="pw-wrap">
+          <input type="password" name="password" id="setupPassword" minlength="8" required placeholder="Minimal 8 karakter">
+          <button type="button" class="pw-toggle" data-pw-target="setupPassword" aria-label="Tampilkan password">Lihat</button>
+        </span>
+      </label>
+      <div id="setupError" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Buat akun super admin</button>
+    </form>
+    <form id="inviteForm" class="auth-form hidden">
+      <div class="setup-note" id="inviteNote">Atur password akunmu dulu.</div>
+      <div class="invite-identity" id="inviteIdentity"></div>
+      <label>Password baru
+        <span class="pw-wrap">
+          <input type="password" name="password" id="invitePassword" minlength="8" required placeholder="Minimal 8 karakter">
+          <button type="button" class="pw-toggle" data-pw-target="invitePassword" aria-label="Tampilkan password">Lihat</button>
+        </span>
+      </label>
+      <div id="inviteError" class="form-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Simpan password &amp; masuk</button>
+    </form>
+    <div class="auth-foot">
+      <div class="tagline">"Dari ide menjadi solusi. Dari solusi menjadi dampak."</div>
+      <div>ALUN2 · MarkApp</div>
+    </div>
+  </div>
+</div>
+
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-tile"><img src="assets/logo-type.png" alt="ALUN2"></div>
+      <div class="brand-sub-line">MarkApp</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <button class="sidebar-user" id="sidebarUser" aria-label="Buka menu akun"></button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1 id="pageTitle">Ringkasan</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="page-actions" id="pageActions"></div>
+    </header>
+    <div id="pageContent" class="page-content"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div id="toast" class="toast hidden"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
